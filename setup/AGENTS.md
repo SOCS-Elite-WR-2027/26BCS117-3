@@ -4,10 +4,10 @@
 ## Commit workflow — required for every commit
 
 Every commit in this repository **must** use the
-[`commit-progression-changelog-builder`](setup/.agents/skills/commit-progression-changelog-builder/SKILL.md)
+[`commit-progression-changelog-builder`](../.agents/skills/commit-progression-changelog-builder/SKILL.md)
 skill:
 
-> `setup/.agents/skills/commit-progression-changelog-builder/SKILL.md`
+> `.agents/skills/commit-progression-changelog-builder/SKILL.md`
 
 For each commit:
 
@@ -18,13 +18,13 @@ For each commit:
 4. Commit `CHANGELOG.md` **separately** as `docs(changelog): record progression for <hash>`.
 5. **Push both commits to `origin`.**
 
-The agent lives only in `setup/` — there is no root `.agents/` or `keylogger/` copy. The single
-root `opencode.json` wires it up: `skills` points at `./setup/.agents/skills`, `instructions`
+The agent lives at the repository root in `.agents/` (and the keylogger lives in `setup/keylogger/`). The single
+root `opencode.json` wires it up: `skills` points at `./.agents/skills`, `instructions`
 loads this file, and `commands.commit` defines `/commit` from `setup/COMMIT_COMMAND.md`.
 
 Keylogger sessions live in `setup/keylogger/Windows/logs/`; the newest `.log` supplies the
 Keylogger Report. The bundled helper is
-`setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py`
+`.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py`
 (`--from-git --summary "..." --keylog-comparison "..." --auto-commit --auto-push`, with
 `--keylog-dir setup/keylogger/Windows/logs` if needed).
 
@@ -50,7 +50,7 @@ After confirmation, the existing workflow commits only already-staged changes, u
 Never force-push or expose secrets. Never stage the user's files.
 
 The changelog helper remains at
-`setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py`.
+`.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py`.
 Keylogger log contents must not be accessed; report only whether a log exists and explicitly
 state that its contents were not read.
 >>>>>>> c3486bc ( add)

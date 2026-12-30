@@ -16,7 +16,8 @@ a changelog helper, and a ready-to-paste build prompt.
 |---|---|
 | `assets/` | Screenshots in `assets/screenshots/` for README, changelog and store listings. |
 <<<<<<< HEAD
-| `setup/` | Template scaffolding: `.agents/` (commit agent), `keylogger/`, `AGENTS.md`, `COMMIT_COMMAND.md`, this README. |
+| `.agents/` | The commit agent skill (`commit-progression-changelog-builder`). |
+| `setup/` | Template scaffolding: `keylogger/`, `AGENTS.md`, `COMMIT_COMMAND.md`, this README. |
 =======
 | `.github/skills/commit/` | The single active GitHub Copilot Agent Skill, invoked as `/commit`. |
 | `setup/` | Commit instructions, the preserved changelog helper, keylogger source and logs. |
@@ -35,7 +36,7 @@ a changelog helper, and a ready-to-paste build prompt.
 
 ## The commit agent
 
-`setup/.agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
+`.agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
 `scripts/update_changelog.py`. Workflow per commit:
 
 1. You stage files and the agent asks for a commit message.
@@ -44,9 +45,8 @@ a changelog helper, and a ready-to-paste build prompt.
    to `CHANGELOG.md` and committed separately as `docs(changelog): record progression for <hash>`.
 4. Both commits are pushed to `origin`.
 
-There is exactly **one** copy of the agent and keylogger, both inside `setup/`. Do not copy
-them to the repository root. OpenCode only auto-discovers `.agents/` at the root, so wire the
-nested skill up with a single `opencode.json` at the project root:
+There is exactly **one** copy of the agent (in root `.agents/`) and keylogger (in `setup/keylogger/`).
+OpenCode auto-discovers `.agents/` at the root, wired up with a single `opencode.json` at the project root:
 =======
    into `apk/`, uses `/commit` for checkpoints, and reports the keylogger status.
 
@@ -60,7 +60,7 @@ write. Without an explicit affirmative answer it does not modify, stage, commit,
 After confirmation, it preserves the existing staged-file commit, separate `CHANGELOG.md`
 progression commit, and push to `origin`. It never displays secrets or keylogger log contents.
 The existing helper remains at
-`setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py`.
+`.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py`.
 
 The root `opencode.json` points OpenCode to the same skill and defines its `/commit` command:
 >>>>>>> c3486bc ( add)
@@ -69,7 +69,7 @@ The root `opencode.json` points OpenCode to the same skill and defines its `/com
 {
   "$schema": "https://opencode.ai/config.json",
 <<<<<<< HEAD
-  "skills": ["./setup/.agents/skills"],
+  "skills": ["./.agents/skills"],
 =======
   "skills": ["./.github/skills"],
 >>>>>>> c3486bc ( add)
@@ -94,7 +94,7 @@ same skill instructions.
 Helper script (run from the repository root):
 
 ```powershell
-python setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
+python .agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
   --changelog CHANGELOG.md --from-git `
   --keylog-dir setup/keylogger/Windows/logs `
   --summary "<3-4 line summary>" `
